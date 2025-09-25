@@ -1,5 +1,26 @@
-# Vue 3 + Vite
+```
+npm install
+```
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+```
+npm run dev
+```
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+# 开发流程
+先fork到自己的仓库当中!
+然后clone到本地
+git clone 
+创建自己的分支 git checkout -b dev/xxx
+开发完成 推送到自己fork的仓库  完成开发后 进行pr
+
+
+
+# 文件规范
+## 自己开发的vue页面全部存放到components当中
+如果存在自己的子页面  就放到pages当中 抽象成一个组件 
+
+### 所有的component会直接放到App.vue当中 自己的组件和其他没有交互 
+
+### 使用到的背景资源和图片资源存放到public/xxxx/当中 xxx为自己负责的模块
+
+
