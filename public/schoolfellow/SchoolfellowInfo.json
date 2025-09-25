@@ -1,0 +1,86 @@
+{
+    "people": [
+      {
+        "id": 1,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 2,
+        "name": "杜甫",
+        "avatar": "schoolfellow/images/2.jpg",
+        "birth": "712年",
+        "death": "770年",
+       "description": "唐代伟大的现实主义诗人，被称为“诗圣”。"
+      },
+      {
+        "id": 3,
+        "name": "王维",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 4,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 5,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 6,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 7,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 8,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 9,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      },
+      {
+        "id": 10,
+        "name": "李白",
+        "avatar": "schoolfellow/images/1.jpg",
+        "birth": "701年",
+        "death": "762年",
+        "description": "唐代著名浪漫主义诗人，有“诗仙”之称。"
+      }
+      
+    ]
+  }
+  
