@@ -31,7 +31,7 @@ onMounted(() => {
 
 <template>
   <div class="schoolfellow-container">
-    <h2 class="title">校友风采</h2>
+    <h2 class="title">『校友风采』</h2>
     <div class="people-grid">
       <div 
         v-for="person in schoolfellows" 
