@@ -142,9 +142,12 @@ onUnmounted(() => {
 
 <template>
   <div class="video-container">
-    <h2 class="title">『视频祝福』</h2>
+    <div class="title-section">
+      <h2 class="title">『视频祝福』</h2>
+    </div>
     
-    <div class="main-content">
+    <div class="content-section">
+      <div class="main-content">
       <!-- 左侧视频展示区域 -->
       <div class="video-section">
         <!-- 大视频区域 -->
@@ -246,6 +249,7 @@ onUnmounted(() => {
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -265,11 +269,28 @@ onUnmounted(() => {
   box-sizing: border-box;
 }
 
+.title-section {
+  width: 100%;
+  background-color: white;
+  padding: 2rem 0;
+  /* margin-bottom: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
+}
+
 .title {
   text-align: center;
   font-size: 2.5rem;
-  margin-bottom: 3rem;
+  margin: 0;
   font-weight: bold;
+}
+
+.content-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #FCF1DD;
+  padding: 30px;
 }
 
 .main-content {
@@ -446,6 +467,7 @@ onUnmounted(() => {
   backdrop-filter: blur(5px);
   transition: all 0.3s ease;
   cursor: pointer;
+  background-color: #9C2B1E;
 }
 
 .blessing-item:hover {
@@ -500,9 +522,9 @@ onUnmounted(() => {
 
 .form-group {
   margin-bottom: 1rem;
-  /* background-color: antiquewhite; */
+  /* background-color: white; */
   border-radius: 8px;
-  /* border: 1px solid black; */
+  
 }
 
 .form-textarea {
@@ -510,7 +532,7 @@ onUnmounted(() => {
   padding: 0.6rem;
   border: 1px solid #ccc;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: white;
   color: rgb(0, 0, 0);
   font-size: 1rem;
   line-height: 1.4;
@@ -550,6 +572,7 @@ onUnmounted(() => {
   padding: 0.8rem;
   border: 1px solid #ccc;
   border-radius: 8px;
+  background: white;
   margin-right: 15px;
   font-size: 1rem;
   line-height: 1.5;
