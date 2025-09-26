@@ -31,8 +31,12 @@ onMounted(() => {
 
 <template>
   <div class="schoolfellow-container">
-    <h2 class="title">『校友风采』</h2>
-    <div class="people-grid">
+    <div class="title-section">
+        <h2 class="title">『校友风采』</h2>
+    </div>
+   
+    <div class="content-section">
+      <div class="people-grid">
       <div 
         v-for="person in schoolfellows" 
         :key="person.id"
@@ -59,6 +63,7 @@ onMounted(() => {
           <p class="description">{{ person.description }}</p>
           <p class="dates">{{ person.birth }} - {{ person.death }}</p>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -76,13 +81,31 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  background-color: white;
+}
+
+.title-section {
+  width: 100%;
+  background-color: white;
+  padding: 2rem 0;
+  /* margin-bottom: 2rem; */
+  /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
 }
 
 .title {
   text-align: center;
   font-size: 2.5rem;
-  margin-bottom: 3rem;
+  margin: 0;
   font-weight: bold;
+}
+
+.content-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #FCF1DD;
+  padding: 30px;
 }
 
 .people-grid {
@@ -94,14 +117,14 @@ onMounted(() => {
   max-width: 1200px;
   justify-content: center;
   align-content: center;
-  background:rgb(255, 255, 255);
+  background:#FCF1DD;
   box-sizing: border-box;
 }
 
 .person-card {
   position: relative;
-  background:rgb(255, 255, 255);
-  border-radius: 15px;
+  background:white;
+  /* border-radius: 15px; */
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   transition: all 0.3s ease;
