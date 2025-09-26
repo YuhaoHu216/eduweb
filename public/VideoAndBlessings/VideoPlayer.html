@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>视频播放</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+    }
+    header {
+      width: 100%;
+      padding: 12px 20px;
+      background: #1e1e1e;
+      color: #f1f1f1;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      text-align: left;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <header id="videoName">正在播放</header>
+  <main>
+    <video id="player" controls autoplay></video>
+  </main>
+
+  <script>
+    // 获取 URL 参数
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+
+    if (name) {
+      // 设置视频路径
+      const src = `/VideoAndBlessings/videos/${name}`;
+      document.getElementById('player').src = src;
+
+      // 设置标题和左上角名称（去掉扩展名）
+      const cleanName = name.replace(/\.[^/.]+$/, "");
+      document.title = cleanName;
+      document.getElementById('videoName').textContent = cleanName;
+    } else {
+      document.body.innerHTML = "<p style='color: #f55; font-size: 20px;'>未找到视频</p>";
+    }
+  </script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router' 
 
-const router = useRouter()
+
+
 const videos = ref([])
 
 // 视频数据
@@ -15,10 +15,11 @@ const videoList = [
 
 // 点击视频封面跳转到播放页面
 const playVideo = (videoName) => {
-  // 创建一个新窗口打开视频播放器
-  const videoUrl = `/VideoAndBlessings/videos/${videoName}`
+  // 跳转到 video.html 并通过 URL 参数传递文件名
+  const videoUrl = `/VideoAndBlessings/VideoPlayer.html?name=${encodeURIComponent(videoName)}`
   window.open(videoUrl, '_blank')
 }
+
 
 // 处理视频悬停效果
 const handleVideoHover = (event) => {
@@ -78,9 +79,9 @@ onMounted(() => {
                 <div class="play-button">▶</div>
               </div>
             </div>
-            <div class="video-info">
+            <!-- <div class="video-info">
               <h4 class="video-title">{{ video.name }}</h4>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
