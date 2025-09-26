@@ -118,7 +118,7 @@ onMounted(() => {
   max-width: 1200px;
   justify-content: center;
   align-content: center;
-  background:#FCF1DD;
+  background:#C9171D;
   box-sizing: border-box;
 }
 
