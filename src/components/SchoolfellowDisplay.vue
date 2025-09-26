@@ -97,6 +97,7 @@ onMounted(() => {
   font-size: 2.5rem;
   margin: 0;
   font-weight: bold;
+  color: red;
 }
 
 .content-section {

@@ -271,7 +271,7 @@ onUnmounted(() => {
 
 .title-section {
   width: 100%;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   padding: 2rem 0;
   /* margin-bottom: 2rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
@@ -282,6 +282,7 @@ onUnmounted(() => {
   font-size: 2.5rem;
   margin: 0;
   font-weight: bold;
+  color: red;
 }
 
 .content-section {
@@ -455,8 +456,14 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
+/**
+祝福语默认样式
+*/
 .blessing-item {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  /* background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); */
+  border-color: rgba(219, 216, 25, 0.74);
+  /* background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);  */
+  background: linear-gradient(135deg, #e6e473 20%, #FF5E62 100%);
   border-radius: 10px;
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -467,14 +474,18 @@ onUnmounted(() => {
   backdrop-filter: blur(5px);
   transition: all 0.3s ease;
   cursor: pointer;
-  background-color: #9C2B1E;
 }
 
+/**
+鼠标悬浮到祝福语的样式
+*/
 .blessing-item:hover {
   transform: translateY(-5px) scale(1.50);
   box-shadow: 0 8px 20px rgba(146, 167, 33, 0.15);
-  border-color: rgba(219, 216, 25, 0.74);
-  background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+  /* border-color: rgba(219, 216, 25, 0.74);
+  background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);  */
+  /* background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); */
+  background: linear-gradient(135deg, #e7e43fe3 0%, #FF5E62 100%);
 }
 
 .blessing-item.slide-out {
@@ -581,8 +592,9 @@ onUnmounted(() => {
 
 .submit-button-inline {
   padding: 0.8rem 1.2rem;
-  background-color: #F9BE0D;
-  color: white;
+  background: linear-gradient(135deg, #e6e473 20%, #FF5E62 100%);
+  color: rgb(255, 255, 255);
+  font-weight: bold;
   border: none;
   border-radius: 8px;
   cursor: pointer;
