@@ -269,9 +269,24 @@ onUnmounted(() => {
   box-sizing: border-box;
 }
 
+.video-container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 2rem;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-image: url('/schoolfellow/background.png');
+  background-size: cover;
+  background-position: center;
+}
+
 .title-section {
   width: 100%;
-  background-color: rgb(255, 255, 255);
   padding: 2rem 0;
   /* margin-bottom: 2rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
@@ -282,7 +297,8 @@ onUnmounted(() => {
   font-size: 2.5rem;
   margin: 0;
   font-weight: bold;
-  color: red;
+  color: #000000;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
 }
 
 .content-section {
@@ -290,7 +306,6 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #FCF1DD;
   padding: 30px;
 }
 
@@ -463,7 +478,7 @@ onUnmounted(() => {
   /* background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); */
   border-color: rgba(219, 216, 25, 0.74);
   /* background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);  */
-  background: linear-gradient(135deg, #e6e473 20%, #FF5E62 100%);
+  background-color: #AC1319;
   border-radius: 10px;
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -500,18 +515,18 @@ onUnmounted(() => {
 }
 
 .blessing-name {
-  color: #000000;
+  color: #ffffff;
   font-weight: bold;
   font-size: 1rem;
 }
 
 .blessing-time {
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.8rem;
 }
 
 .blessing-message {
-  color: rgba(0, 0, 0, 0.9);
+  color: #ffffff;
   font-size: 0.9rem;
   line-height: 1.4;
 }

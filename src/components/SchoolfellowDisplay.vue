@@ -97,7 +97,7 @@ onMounted(() => {
   font-size: 2.5rem;
   margin: 0;
   font-weight: bold;
-  color: red;
+  color: #C9171D;
 }
 
 .content-section {
@@ -105,7 +105,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #FCF1DD;
+  background-color: #C9171D;
   padding: 30px;
 }
 
