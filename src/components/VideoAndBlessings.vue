@@ -143,7 +143,7 @@ onUnmounted(() => {
 <template>
   <div class="video-container">
     <div class="title-section">
-      <h2 class="title">『视频祝福』</h2>
+      <h2 class="title">『校友之家』</h2>
     </div>
     
     <div class="content-section">
