@@ -1,9 +1,11 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-
-
+import { ref, onMounted, onUnmounted } from 'vue'
 
 const videos = ref([])
+const blessings = ref([])
+const displayedBlessings = ref([])
+const currentIndex = ref(0)
+const scrollInterval = ref(null)
 
 // 视频数据
 const videoList = [
@@ -12,6 +14,86 @@ const videoList = [
   { id: 3, name: '视频3', thumbnail: '/VideoAndBlessings/videos/video3.mp4', video: 'video3.mp4' },
   { id: 4, name: '视频4', thumbnail: '/VideoAndBlessings/videos/video4.mp4', video: 'video4.mp4' }
 ]
+
+// 祝福语填写表单
+const newBlessing = ref({
+  name: '',
+  message: ''
+})
+
+// 加载祝福语数据
+const loadBlessings = async () => {
+  try {
+    const response = await fetch('/VideoAndBlessings/blessings.json')
+    const data = await response.json()
+    blessings.value = data.messages
+    initializeDisplayedBlessings()
+  } catch (error) {
+    console.error('加载祝福语失败:', error)
+  }
+}
+
+// 初始化显示的祝福语（最多7条）
+const initializeDisplayedBlessings = () => {
+  displayedBlessings.value = blessings.value.slice(0, Math.min(7, blessings.value.length))
+  currentIndex.value = Math.min(7, blessings.value.length)
+}
+
+// 滚动祝福语
+const scrollBlessings = () => {
+  if (blessings.value.length <= 7) return
+  
+  if (currentIndex.value >= blessings.value.length) {
+    currentIndex.value = 0
+  }
+  
+  // 给第一条添加退出动画类
+  const firstItem = document.querySelector('.blessing-item:first-child')
+  if (firstItem) {
+    firstItem.classList.add('slide-out')
+    
+    // 动画结束后移除第一条，添加新的一条
+    setTimeout(() => {
+      displayedBlessings.value.shift()
+      displayedBlessings.value.push(blessings.value[currentIndex.value])
+      currentIndex.value++
+    }, 500) // 与动画持续时间匹配
+  } else {
+    // 如果DOM元素还没准备好，使用原来的逻辑
+    displayedBlessings.value.shift()
+    displayedBlessings.value.push(blessings.value[currentIndex.value])
+    currentIndex.value++
+  }
+}
+
+// 提交新祝福语
+const submitBlessing = () => {
+  if (!newBlessing.value.name.trim() || !newBlessing.value.message.trim()) {
+    alert('请填写姓名和祝福语')
+    return
+  }
+  
+  const newMessage = {
+    id: blessings.value.length + 1,
+    name: newBlessing.value.name.trim(),
+    message: newBlessing.value.message.trim(),
+    time: new Date().toLocaleString('zh-CN')
+  }
+  
+  // 添加到祝福语列表
+  blessings.value.push(newMessage)
+  
+  // 清空表单
+  newBlessing.value.name = ''
+  newBlessing.value.message = ''
+  
+  // 如果当前显示的祝福语少于7条，直接添加
+  if (displayedBlessings.value.length < 7) {
+    displayedBlessings.value.push(newMessage)
+  }
+  
+  alert('祝福语提交成功！')
+}
 
 // 点击视频封面跳转到播放页面
 const playVideo = (videoName) => {
@@ -45,6 +127,16 @@ const handleLoadedMetadata = (event) => {
 
 onMounted(() => {
   videos.value = videoList
+  loadBlessings()
+  
+  // 每3秒滚动一次祝福语
+  scrollInterval.value = setInterval(scrollBlessings, 3000)
+})
+
+onUnmounted(() => {
+  if (scrollInterval.value) {
+    clearInterval(scrollInterval.value)
+  }
 })
 </script>
 
@@ -55,12 +147,37 @@ onMounted(() => {
     <div class="main-content">
       <!-- 左侧视频展示区域 -->
       <div class="video-section">
-   
-        <div class="video-grid">
+        <!-- 大视频区域 -->
+        <div class="featured-video" v-if="videos.length > 0">
           <div 
-            v-for="video in videos" 
+            class="video-card featured"
+            @click="playVideo(videos[0].video)"
+          >
+            <div class="video-thumbnail">
+              <video 
+                :src="videos[0].thumbnail" 
+                muted
+                preload="metadata"
+                class="thumbnail-video"
+                @mouseenter="handleVideoHover($event)"
+                @mouseleave="handleVideoLeave($event)"
+                @loadeddata="handleVideoLoaded($event)"
+                @loadedmetadata="handleLoadedMetadata($event)"
+                poster=""
+              ></video>
+              <div class="play-overlay">
+                <div class="play-button">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 小视频区域 -->
+        <div class="small-videos-grid" v-if="videos.length > 1">
+          <div 
+            v-for="video in videos.slice(1, Math.min(4, videos.length))" 
             :key="video.id"
-            class="video-card"
+            class="video-card small"
             @click="playVideo(video.video)"
           >
             <div class="video-thumbnail">
@@ -76,21 +193,58 @@ onMounted(() => {
                 poster=""
               ></video>
               <div class="play-overlay">
-                <div class="play-button">▶</div>
+                <div class="play-button small-play-button">▶</div>
               </div>
             </div>
-            <!-- <div class="video-info">
-              <h4 class="video-title">{{ video.name }}</h4>
-            </div> -->
           </div>
         </div>
       </div>
       
-      <!-- 右侧空白区域 -->
+      <!-- 右侧祝福语区域 -->
       <div class="right-section">
-        <div class="placeholder">
-          <p>右侧内容区域</p>
-          <p>待补充...</p>
+        <div class="blessings-container">
+          <!-- 祝福语标题 -->
+          <!-- <h3 class="blessings-title">祝福留言</h3> -->
+          
+          <!-- 祝福语滚动显示区域 -->
+          <div class="blessings-display">
+            <div 
+              v-for="(blessing, index) in displayedBlessings" 
+              :key="blessing.id"
+              class="blessing-item"
+              :style="{ animationDelay: `${index * 0.1}s` }"
+            >
+              <div class="blessing-header">
+                <span class="blessing-name">{{ blessing.name }}</span>
+                <span class="blessing-time">{{ blessing.time }}</span>
+              </div>
+              <div class="blessing-message">{{ blessing.message }}</div>
+            </div>
+          </div>
+          
+          <!-- 填写祝福语区域 -->
+          <div class="blessing-form">
+            <!-- <h4 class="form-title">留下你的祝福</h4> -->
+            <div class="form-group">
+              <textarea 
+                v-model="newBlessing.message"
+                placeholder="请输入您的祝福语(不超过40字)"
+                class="form-textarea"
+                rows="2"
+              ></textarea>
+            </div>
+            <div class="form-row">
+              <input 
+                v-model="newBlessing.name"
+                type="text" 
+                placeholder="请输入您的姓名"
+                class="form-input-inline"
+              />
+              <button @click="submitBlessing" class="submit-button-inline">
+                为母校送上祝福
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -134,16 +288,31 @@ onMounted(() => {
   flex: 1;
   min-width: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  height: 100%;
 }
 
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem; /* 增加大视频和小视频之间的竖直间距 */
+  height: 100%;
+  min-height: 500px; /* 确保与右侧高度一致 */
+  padding-top: 12px; /* 向下移动左边区域 */
+}
 
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+.featured-video {
   width: 100%;
+  flex: 2; /* 占据2/3的空间 */
+}
+
+.small-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  flex: 1; /* 占据1/3的空间 */
 }
 
 .video-card {
@@ -153,6 +322,15 @@ onMounted(() => {
   transition: all 0.3s ease;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  height: 100%;
+}
+
+.video-card.featured {
+  height: 100%;
+}
+
+.video-card.small {
+  height: 100%;
 }
 
 .video-card:hover {
@@ -163,7 +341,7 @@ onMounted(() => {
 .video-thumbnail {
   position: relative;
   width: 100%;
-  height: 180px;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -176,6 +354,12 @@ onMounted(() => {
 
 .video-card:hover .thumbnail-video {
   transform: scale(1.05);
+}
+
+.small-play-button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
 }
 
 .play-overlay {
@@ -225,18 +409,219 @@ onMounted(() => {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.placeholder {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 1.2rem;
-  padding: 3rem;
-  border: 2px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.02);
+.blessings-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.placeholder p {
-  margin: 0.5rem 0;
+.blessings-title {
+  font-size: 1.8rem;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  margin: 0 0 1rem 0;
+  font-weight: bold;
+}
+
+.blessings-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.blessing-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: slideInUp 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  transition: all 0.5s ease;
+}
+
+.blessing-item.slide-out {
+  animation: slideOutUp 0.5s ease-out forwards;
+}
+
+.blessing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.blessing-name {
+  color: #000000;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.blessing-time {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.8rem;
+}
+
+.blessing-message {
+  color: rgba(0, 0, 0, 0.9);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.blessing-form {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 0rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0rem;
+}
+
+.form-title {
+  color: rgb(0, 0, 0);
+  font-size: 1.2rem;
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  /* background-color: antiquewhite; */
+  border-radius: 8px;
+  /* border: 1px solid black; */
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgb(0, 0, 0);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 60px; /* 减小最小高度 */
+  height: 60px; /* 固定高度 */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* 输入框的焦点样式 */
+.form-textarea:focus,
+.form-input-inline:focus {
+  outline: none;
+  border: 1px solid #F9BE0D;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.2);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.form-input-inline {
+  flex: 1;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-right: 15px;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.submit-button-inline {
+  padding: 0.8rem 1.2rem;
+  background-color: #F9BE0D;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 0.8rem;
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.form-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgb(0, 0, 0);
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder,
+.form-input-inline::placeholder {
+  color: rgba(0, 0, 0, 0.6);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 0.9rem;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
 }
 
 /* 响应式设计 */
