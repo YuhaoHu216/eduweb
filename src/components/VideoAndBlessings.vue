@@ -444,7 +444,15 @@ onUnmounted(() => {
   transform: translateY(20px);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(5px);
-  transition: all 0.5s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.blessing-item:hover {
+  transform: translateY(-5px) scale(1.50);
+  box-shadow: 0 8px 20px rgba(146, 167, 33, 0.15);
+  border-color: rgba(219, 216, 25, 0.74);
+  background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
 }
 
 .blessing-item.slide-out {
