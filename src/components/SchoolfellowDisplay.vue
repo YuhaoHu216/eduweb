@@ -61,7 +61,7 @@ onMounted(() => {
         <div class="detailed-info" v-if="hoveredPerson?.id === person.id">
           <h4>{{ person.name }}</h4>
           <p class="description">{{ person.description }}</p>
-          <p class="dates">{{ person.birth }} - {{ person.death }}</p>
+          <!-- <p class="dates">{{ person.birth }} - {{ person.death }}</p> -->
         </div>
         </div>
       </div>
@@ -195,25 +195,26 @@ onMounted(() => {
   bottom: 0;
   background: rgba(44, 39, 39, 0.69);
   color: white;
-  padding: 2rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
   opacity: 0;
   animation: fadeIn 0.3s ease forwards;
+  overflow-y: auto;
 }
 
 .detailed-info h4 {
-  font-size: 2rem;
-  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
 }
 
 .detailed-info .description {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem 0;
 }
 
 .detailed-info .dates {
