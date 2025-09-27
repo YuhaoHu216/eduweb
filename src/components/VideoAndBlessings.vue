@@ -171,6 +171,9 @@ onUnmounted(() => {
               <div class="play-overlay">
                 <div class="play-button">▶</div>
               </div>
+              <div class="video-name-overlay">
+                <span class="video-name">{{ videos[0].video.split('.')[0] }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -197,6 +200,9 @@ onUnmounted(() => {
               ></video>
               <div class="play-overlay">
                 <div class="play-button small-play-button">▶</div>
+              </div>
+              <div class="video-name-overlay">
+                <span class="video-name small-video-name">{{ video.video.split('.')[0] }}</span>
               </div>
             </div>
           </div>
@@ -435,6 +441,31 @@ onUnmounted(() => {
   transform: scale(1.1);
 }
 
+.video-name-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.video-name {
+  color: white;
+  font-size: 14px;
+  display: block;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 10px;
+}
+
+.small-video-name {
+  font-size: 12px;
+}
+
 .video-info {
   padding: 1.5rem;
   text-align: center;
@@ -500,7 +531,8 @@ onUnmounted(() => {
   /* border-color: rgba(219, 216, 25, 0.74);
   background: linear-gradient(135deg, rgba(212, 226, 15, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);  */
   /* background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); */
-  background: linear-gradient(135deg, #e7e43fe3 0%, #FF5E62 100%);
+  /* background: linear-gradient(135deg, #e7e43fe3 0%, #FF5E62 100%); */
+  background-color: #c0161b;
 }
 
 .blessing-item.slide-out {
