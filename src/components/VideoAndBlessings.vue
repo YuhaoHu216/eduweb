@@ -348,6 +348,7 @@ onUnmounted(() => {
 .featured-video {
   width: 100%;
   flex: 2; /* 占据2/3的空间 */
+  margin-top: -10px; /* 向上移动10px */
 }
 
 .small-videos-grid {
@@ -356,6 +357,7 @@ onUnmounted(() => {
   gap: 1.5rem;
   width: 100%;
   flex: 1; /* 占据1/3的空间 */
+  margin-bottom: -29px; /* 向上移动10px */
 }
 
 .video-card {
