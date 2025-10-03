@@ -36,6 +36,11 @@ onMounted(() => {
     </div>
    
     <div class="content-section">
+      <!-- 装饰花朵图片 -->
+      <img src="/schoolfellow/images/flower1.png" alt="装饰花朵" class="decoration-flower" />
+      <!-- 右边装饰花朵图片 -->
+      <img src="/schoolfellow/images/flower1.png" alt="装饰花朵" class="decoration-flower-right" />
+      
       <div class="people-grid">
       <div 
         v-for="person in schoolfellows" 
@@ -73,7 +78,7 @@ onMounted(() => {
 .schoolfellow-container {
   width: 100vw;
   min-height: 100vh;
-  padding: 2rem;
+  /* padding: 2rem; */
   margin-left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -107,6 +112,32 @@ onMounted(() => {
   align-items: center;
   background-color: #C9171D;
   padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+/**左边花朵 */
+.decoration-flower {
+  position: absolute;
+  left: -400px;
+  top: 50px;
+  width: 800px;
+  height: auto;
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/**右边花朵 */
+.decoration-flower-right {
+  position: absolute;
+  right: -200px;
+  top: 50px;
+  width: 1000px;
+  height: auto;
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .people-grid {
@@ -118,8 +149,11 @@ onMounted(() => {
   max-width: 1200px;
   justify-content: center;
   align-content: center;
-  background:#C9171D;
+  /* background:#C9171D; */
+
   box-sizing: border-box;
+  position: relative;
+  z-index: 2;
 }
 
 .person-card {

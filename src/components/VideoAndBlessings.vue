@@ -641,7 +641,7 @@ onUnmounted(() => {
 
 .submit-button-inline {
   padding: 0.8rem 1.2rem;
-  background: linear-gradient(135deg, #e6e473 20%, #FF5E62 100%);
+  background-color: #FBCF4D;
   color: rgb(255, 255, 255);
   font-weight: bold;
   border: none;

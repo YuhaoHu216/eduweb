@@ -8,7 +8,6 @@ import VideoAndBlessings from "../components/VideoAndBlessings.vue";
 
     <SchoolfellowDisplay/>
     <VideoAndBlessings/>
- 
 </template>
 
 <style scoped>
